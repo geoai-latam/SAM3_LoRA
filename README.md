@@ -1,5 +1,13 @@
 # SAM3-LoRA: Efficient Fine-Tuning with Low-Rank Adaptation
 
+> ## Estado (20-dic-2026): probado en Cali
+>
+> El criterio de éxito y la primera prueba medida viven en [geoai-latam/SAM3GEO](https://github.com/geoai-latam/SAM3GEO)
+> (`estudio/lora.py`): un LoRA de la cabeza semántica de SAM 3 para edificaciones, entrenado en 17 minutos con 5,1 GB
+> en una RTX 4060 de portátil sobre la ortofoto del IGAC de Cali, sube el IoU contra Overture de 0,52 a 0,55 en seis
+> teselas que no vio, sin empeorar ninguna. Ese recorrido usa `transformers` + `peft` y corre en Windows; el de este
+> repo (pérdida DETR completa, un LoRA por clase) sigue pidiendo Linux y ≈16 GB.
+>
 > ## 📍 Empieza aquí
 >
 > - **[`AERIAL_LORA_GUIDE.md`](./AERIAL_LORA_GUIDE.md)** — guía canónica (inglés, resumen ejecutivo).
