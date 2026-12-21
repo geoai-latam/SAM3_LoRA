@@ -1,5 +1,30 @@
 # SAM3-LoRA: Efficient Fine-Tuning with Low-Rank Adaptation
 
+> ## Estado (20-dic-2026): probado en Cali
+>
+> El criterio de éxito y la primera prueba medida viven en [geoai-latam/SAM3GEO](https://github.com/geoai-latam/SAM3GEO)
+> (`estudio/lora.py`): un LoRA de la cabeza semántica de SAM 3 para edificaciones, entrenado en 17 minutos con 5,1 GB
+> en una RTX 4060 de portátil sobre la ortofoto del IGAC de Cali, sube el IoU contra Overture de 0,52 a 0,55 en seis
+> teselas que no vio, sin empeorar ninguna. Ese recorrido usa `transformers` + `peft` y corre en Windows; el de este
+> repo (pérdida DETR completa, un LoRA por clase) sigue pidiendo Linux y ≈16 GB.
+>
+> ## 📍 Empieza aquí
+>
+> - **[`AERIAL_LORA_GUIDE.md`](./AERIAL_LORA_GUIDE.md)** — guía canónica (inglés, resumen ejecutivo).
+> - **[`docs/README.md`](./docs/README.md)** — manuales de usuario en español (6 manuales: usuario, dataset, entrenamiento, inferencia, clases personalizadas, troubleshooting).
+>
+> El repo está organizado como un **método** para entrenar especialistas
+> LoRA por clase de SAM3 (un LoRA por clase: construcciones, vegetación,
+> árboles de aguacate, …) sobre tiles aéreos / satelitales.
+>
+> Pipeline activo en la raíz: `train_class_lora.py`,
+> `predict_class.py`, `train_sam3_lora_with_categories.py`,
+> `configs/aerial_class_lora.yaml`, `prompts/class_prompts.yaml`.
+>
+> Iteraciones anteriores de scripts, configs y docs viven bajo
+> `legacy/` y ya no se mantienen. Las secciones de abajo se conservan
+> como referencia histórica.
+
 <div align="center">
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
@@ -150,6 +175,25 @@ If you see errors, review the [Troubleshooting](#troubleshooting) section.
 ---
 
 ## Quick Start
+
+> ## 🛑 Esta sección (y todo lo que sigue) es LEGACY
+>
+> Los comandos de abajo usan scripts y configs que **ya no existen** en la
+> raíz (`train_sam3_lora_native.py`, `configs/full_lora_config.yaml`, …) y
+> se conservan solo como referencia histórica. **No los copies.**
+>
+> Para el pipeline actual (un LoRA por clase, imágenes aéreas) usa:
+> - **[`AERIAL_LORA_GUIDE.md`](./AERIAL_LORA_GUIDE.md)** — guía canónica.
+> - **[`docs/`](./docs/README.md)** — manuales en español.
+>
+> Flujo real:
+> ```bash
+> python train_class_lora.py --dataset_root data/avocado \
+>     --target_class avocado_tree --output_dir outputs/avocado_lora
+> python predict_class.py --lora_weights outputs/avocado_lora/best_lora_weights.pt \
+>     --class_name avocado_tree --input_dir data/test_tiles \
+>     --output_dir outputs/avocado_preds
+> ```
 
 > **⚠️ Important**: Make sure you've completed the [Installation](#installation) steps, including Hugging Face login, before proceeding.
 
